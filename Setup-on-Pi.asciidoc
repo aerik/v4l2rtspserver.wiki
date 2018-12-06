@@ -27,11 +27,22 @@ v4l2rtspserver -F15 -H 972 -W1296 -P 8555 /dev/video0
 ----
 
 ----
+set up camera driver on boot
+===============
+sudo nano /etc/modules
+bcm2835-v4l2
+----
+
+----
 startrtspserver.sh
 ==========================
 #!/bin/bash
 
-sudo modprobe -v bcm2835-v4l2
+# change directory or the http server won't find files
+cd v4l2rtspserver/
+
+# don't need this if set up on boot
+# sudo modprobe -v bcm2835-v4l2
 v4l2rtspserver -F15 -H 972 -W1296 -P 8555 /dev/video0
 ----
 
